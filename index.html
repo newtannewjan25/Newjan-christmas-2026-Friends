@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, My Dear Friends!</title>
+<meta name="claude:search" content="A fun, colorful Christmas greeting website for friends. It has a friendship message, tap-to-reveal funny gift cards, a Christmas countdown, a random wish generator and confetti. Green, red and gold party theme, mobile friendly. Also known as a Christmas card for friends.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f5132;--r:#d62839;--y:#ffd23f;--bg:#0b2e22;--t:#fffaf0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fredoka',sans-serif;color:var(--t);background:radial-gradient(circle at 20% 0%,#14633f,var(--bg) 60%);min-height:100vh;overflow-x:hidden}
+h1,h2{font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" style="position:fixed;inset:0;pointer-events:none;z-index:5"></canvas>
+
+<style>
+.hero{text-align:center;padding:56px 20px 28px}
+.hero .em{font-size:4.5rem;display:inline-block;animation:hop 1.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-14px) rotate(8deg)}}
+.hero h1{font-size:2.6rem;line-height:1.1;margin:8px 0;color:var(--y);text-shadow:3px 3px 0 var(--r)}
+.hero p{opacity:.9}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:22px}
+.cd div{background:var(--r);border-radius:14px;padding:10px 12px;min-width:68px;box-shadow:0 5px 0 #8f1623}
+.cd b{display:block;font-size:1.7rem}
+.cd span{font-size:.7rem;opacity:.9}
+</style>
+<header class="hero">
+  <span class="em">🎅</span>
+  <h1>Merry Christmas,<br>My Dear Friends!</h1>
+  <p>The squad deserves its own Christmas website 🎄</p>
+  <div class="cd" id="cd"><div><b id="d">0</b><span>DAYS</span></div><div><b id="h">0</b><span>HRS</span></div><div><b id="m">0</b><span>MIN</span></div><div><b id="s">0</b><span>SEC</span></div></div>
+  <p id="cdmsg" style="margin-top:12px;font-weight:600"></p>
+</header>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:18px 20px}
+.box{background:rgba(255,255,255,.1);border:2px dashed var(--y);border-radius:22px;padding:24px 20px}
+.box h2{color:var(--y);margin-bottom:10px;font-size:1.6rem}
+.box p{line-height:1.7;margin-bottom:10px}
+</style>
+<div class="wrap">
+  <div class="box">
+    <h2>A message for you all 💌</h2>
+    <p>Friends like you make life way more fun. Thank you for the laughs, the support, the late-night talks and all the crazy memories.</p>
+    <p>Whatever the year threw at us, we made it through together. I'm lucky to have every single one of you.</p>
+    <p>Wishing you a Christmas full of food, joy and good vibes, and a new year even better than this one! 🥳</p>
+    <p style="text-align:right;font-weight:700;color:var(--y)">Your friend, Newjan</p>
+  </div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.g{aspect-ratio:1;border:0;border-radius:18px;background:var(--r);color:#fff;font-size:2.4rem;cursor:pointer;box-shadow:0 5px 0 #8f1623;font-family:inherit;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;transition:transform .15s}
+.g:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1623}
+.g.open{background:var(--y);color:#1b1b1b;font-size:.78rem;font-weight:600;line-height:1.25;box-shadow:0 5px 0 #b58f10}
+.sub{opacity:.85;font-size:.9rem}
+</style>
+<div class="wrap">
+  <div class="box">
+    <h2>Your Christmas gifts 🎁</h2>
+    <div class="sub">Tap each box to open it!</div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<style>
+.wish{font-size:1.2rem;min-height:3.4em;margin:12px 0;font-weight:600}
+.btn{background:var(--y);color:#1b1b1b;border:0;border-radius:30px;padding:14px 26px;font-size:1.05rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #b58f10}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b58f10}
+.foot{text-align:center;padding:30px 20px 60px;opacity:.9}
+</style>
+<div class="wrap">
+  <div class="box" style="text-align:center">
+    <h2>Your 2027 wish ✨</h2>
+    <div class="wish" id="wish">Press the button to get your wish!</div>
+    <button class="btn" id="wbtn">Get my wish 🎅</button>
+  </div>
+</div>
+<div class="foot">Made with ❤️ for the best friends ever<br>🎄 Merry Christmas &amp; Happy New Year 🎆</div>
+
+<script>
+(function(){
+  /* confetti */
+  var c=document.getElementById('fx'),x=c.getContext('2d'),ps=[];
+  function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+  var cols=['#ffd23f','#d62839','#2ecc71','#fff','#4cc9f0'];
+  function boom(px,py){for(var i=0;i<60;i++)ps.push({x:px,y:py,vx:(Math.random()-.5)*9,vy:Math.random()*-9-2,c:cols[i%5],l:90,s:Math.random()*6+3})}
+  (function loop(){x.clearRect(0,0,c.width,c.height);
+    ps=ps.filter(function(p){return p.l>0});
+    ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});
+    requestAnimationFrame(loop)})();
+  addEventListener('load',function(){boom(innerWidth/2,innerHeight/3)});
+
+  /* countdown */
+  function tick(){
+    var now=new Date(),t=new Date(now.getFullYear(),11,25);
+    var diff=t-now;
+    if(now.getMonth()===11&&now.getDate()===25){document.getElementById('cdmsg').textContent='🎉 It is Christmas Day! 🎉';diff=0}
+    else if(diff<0){t=new Date(now.getFullYear()+1,11,25);diff=t-now}
+    var s=Math.floor(diff/1000);
+    document.getElementById('d').textContent=Math.floor(s/86400);
+    document.getElementById('h').textContent=Math.floor(s%86400/3600);
+    document.getElementById('m').textContent=Math.floor(s%3600/60);
+    document.getElementById('s').textContent=s%60;
+  }
+  tick();setInterval(tick,1000);
+
+  /* gift boxes */
+  var gifts=['A lifetime supply of memes 😂','One free "I owe you a treat" 🍕','Unlimited hugs 🤗','A free pass to be lazy 😴','Free advice (worth zero) 🧠','A trip we will plan but never take ✈️','Biggest laugh of 2027 🤣','Friend-zone VIP card 💳','Lots of good luck 🍀'];
+  var grid=document.getElementById('grid');
+  gifts.forEach(function(g){
+    var b=document.createElement('button');b.className='g';b.textContent='🎁';
+    b.onclick=function(e){if(b.classList.contains('open'))return;b.classList.add('open');b.textContent=g;boom(e.clientX,e.clientY)};
+    grid.appendChild(b);
+  });
+
+  /* wishes */
+  var w=['May your wallet be full and your phone battery never die 🔋','More success, less stress this year 💪','A big surprise is coming your way 🎉','Good food, good friends, good luck 🍛','Dream big and make it happen 🚀','Health, happiness and lots of travel 🌍','May all your plans work on the first try 😎'],n=-1;
+  document.getElementById('wbtn').onclick=function(e){var k;do{k=Math.floor(Math.random()*w.length)}while(k===n);n=k;document.getElementById('wish').textContent=w[k];boom(e.clientX,e.clientY)};
+})();
+</script>
+<style>#mus{position:fixed;right:14px;bottom:14px;z-index:20;width:52px;height:52px;border-radius:50%;border:0;font-size:1.5rem;background:rgba(255,255,255,.92);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45)}</style>
+<button id="mus" aria-label="Play or stop music">🎵</button>
+<script>
+(function(){
+  var C={bpm:136,wave:'triangle',vol:.24,delay:.15},ac,master,dl,fb,timer=null,idx=0,base=0,on=false,ev=[];
+  var D=293.66,E=329.63,Fs=369.99,G=392,A=440,B=493.88,Cc=523.25;
+  var mel=[[D,1],[G,1],[G,.5],[A,.5],[G,.5],[Fs,.5],[E,1],[E,1],[E,1],[A,1],[A,.5],[B,.5],[A,.5],[G,.5],[Fs,1],[D,1],[D,1],[B,1],[B,.5],[Cc,.5],[B,.5],[A,.5],[G,1],[E,1],[D,.5],[D,.5],[E,1],[A,1],[Fs,1],[G,3]];
+  var s=0;mel.forEach(function(m){ev.push({f:m[0],d:m[1],s:s,v:.5});s+=m[1]});
+  var bass=[196,130.81,146.83,146.83,196,196,146.83,196];
+  bass.forEach(function(f,k){ev.push({f:f/2*2,d:3,s:1+3*k,v:.3})});
+  ev.sort(function(a,b){return a.s-b.s});
+  var total=s+3;
+  function setup(){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=C.vol;master.connect(ac.destination);
+    dl=ac.createDelay();dl.delayTime.value=C.delay;fb=ac.createGain();fb.gain.value=.3;
+    dl.connect(fb);fb.connect(dl);dl.connect(master);
+  }
+  function note(f,dur,v,t){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type=C.wave;o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v*.8,t+dur*.85);g.gain.exponentialRampToValueAtTime(.001,t+dur+.25);
+    o.connect(g);g.connect(master);g.connect(dl);o.start(t);o.stop(t+dur+.3);
+  }
+  function pump(){
+    var bl=60/C.bpm;
+    while(on){
+      var e=ev[idx],t=base+e.s*bl;
+      if(t>ac.currentTime+.5)break;
+      note(e.f,e.d*bl*.95,e.v,Math.max(t,ac.currentTime));
+      idx++;if(idx>=ev.length){idx=0;base+=total*bl}
+    }
+  }
+  function play(){
+    if(on)return;if(!ac)setup();try{ac.resume()}catch(e){}
+    master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(C.vol,ac.currentTime);
+    idx=0;base=ac.currentTime+.15;on=true;pump();timer=setInterval(pump,100);
+    document.getElementById('mus').textContent='🔇';
+  }
+  function stop(){
+    on=false;clearInterval(timer);
+    if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.05)}
+    document.getElementById('mus').textContent='🎵';
+  }
+  document.getElementById('mus').onclick=function(){try{on?stop():play()}catch(e){}};
+  window.__musicOn=function(){try{play()}catch(e){}};
+})();
+</script>
+</body>
+</html>
