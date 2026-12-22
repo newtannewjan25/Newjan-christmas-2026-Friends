@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Merry Christmas, My Dear Friends!</title>
-<meta name="claude:search" content="A fun, colorful Christmas greeting website for friends. It has a friendship message, tap-to-reveal funny gift cards, a Christmas countdown, a random wish generator and confetti. Green, red and gold party theme, mobile friendly. Also known as a Christmas card for friends.">
+<meta name="claude:search" content="A fun, colorful Christmas greeting website for friends. It has a friendship message, tap-to-reveal funny gift cards, a Christmas countdown, a random wish generator, a send-a-wish-on-WhatsApp form and confetti. Green, red and gold party theme, mobile friendly. Also known as a Christmas card for friends.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0f5132;--r:#d62839;--y:#ffd23f;--bg:#0b2e22;--t:#fffaf0}
@@ -80,6 +80,32 @@ h1,h2{font-weight:700}
     <button class="btn" id="wbtn">Get my wish 🎅</button>
   </div>
 </div>
+<style>
+.fld{width:100%;border:2px solid var(--y);border-radius:14px;background:rgba(255,255,255,.95);color:#1b1b1b;font:inherit;padding:12px;margin-bottom:10px}
+textarea.fld{min-height:90px;resize:vertical}
+a.wa{display:block;text-decoration:none;text-align:center;background:#25d366;color:#07351b;border-radius:30px;padding:14px;font-weight:700;font-size:1.05rem;box-shadow:0 5px 0 #168a40}
+.note{font-size:.78rem;opacity:.8;margin-top:10px;line-height:1.4}
+</style>
+<div class="wrap">
+  <div class="box">
+    <h2>Send me a wish 💬</h2>
+    <p style="margin-bottom:12px">Write your Christmas wish and send it straight to my WhatsApp!</p>
+    <input class="fld" id="wname" placeholder="Your name" maxlength="40" autocomplete="off">
+    <textarea class="fld" id="wmsg" placeholder="Your Christmas wish for Newjan..." maxlength="400"></textarea>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp 💚</a>
+    <div class="note">WhatsApp will open with your wish ready. Just tap Send there.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var n=document.getElementById('wname'),m=document.getElementById('wmsg'),a=document.getElementById('wa');
+  function up(){
+    var t='Merry Christmas, Newjan! 🎄\n'+(m.value.trim()||'Wishing you a wonderful Christmas and a happy new year! 🎉')+(n.value.trim()?'\n- '+n.value.trim():'');
+    a.href='https://wa.me/94764082190?text='+encodeURIComponent(t);
+  }
+  n.addEventListener('input',up);m.addEventListener('input',up);up();
+})();
+</script>
 <div class="foot">Made with ❤️ for the best friends ever<br>🎄 Merry Christmas &amp; Happy New Year 🎆</div>
 
 <script>
@@ -171,5 +197,6 @@ h1,h2{font-weight:700}
   window.__musicOn=function(){try{play()}catch(e){}};
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
